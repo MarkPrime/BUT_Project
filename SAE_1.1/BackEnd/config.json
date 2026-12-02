@@ -1,13 +1,13 @@
 [
   {
-    "id": "msdklfmlsdk",
-    "nomOrganisation": "sdmflksmlfk",
-    "localisation": "sdmlfkdsml",
+    "id": "",
+    "nomOrganisation": "",
+    "localisation": "",
     "actif": true,
-    "modePaiment": 1,
-    "configuration": {},
-    "produits": [],
-    "emplacements": [],
-    "stockPieces": []
+    "modePaiment": 4,
+    "configuration": null,
+    "produits": null,
+    "emplacements": null,
+    "stockPieces": null
   }
 ]

@@ -11,7 +11,7 @@ Fichier dedier que a des structures
 //Structure generale de Distributeur
 public struct Dist
 {
-    public string? id;
+    public string id;
     public string? nomOrganisation;
     public string? localisation;
     public bool? actif;
