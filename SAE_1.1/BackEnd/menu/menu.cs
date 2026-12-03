@@ -17,6 +17,7 @@ public class MenuFunctions
 {
     public static bool menuPrincipale()
     {
+        Console.ForegroundColor = ConsoleColor.Cyan;
         // Les configurations pour Json Serializer
         JsonSerializerOptions options = new JsonSerializerOptions
         {
@@ -27,6 +28,7 @@ public class MenuFunctions
 
         /*Declarations variables*/ 
         string saisie;
+        int saisieNum;
         bool exit = false;
         List<Dist> lesDist;
         lesDist = new List<Dist>();
@@ -46,7 +48,7 @@ public class MenuFunctions
                     //Creation de Distributeur
                     while (!exit)
                     {
-                        exit = MenuFunctions.creationDist(ref lesDist, options);
+                        exit = MenuFunctions.creationDist(lesDist, options);
                     }
                     break;
                 case "x":
@@ -62,30 +64,97 @@ public class MenuFunctions
         }
         else
         {
-            MenuProcedures.afficherMenuInit();
-            MenuProcedures.afficherMenuPrincipale();
-            Console.Write("X-----> ");
-            saisie = Console.ReadLine() ?? "";
-            switch (saisie)
+            // les valeur de Json list
+            string json = File.ReadAllText("config.json");
+            lesDist = JsonSerializer.Deserialize<List<Dist>>(json, options) ?? new List<Dist>();
+            while (!exit)
             {
-                case "1":
-
-                    break;
-                case "x":
-                    Console.WriteLine("X\tSortie...");
-                    Thread.Sleep(1000);
-                    Console.Clear();
-                    return true;
-                default:
-                        Console.WriteLine("X\tLe saisie n'est pas correct...");
-                        Thread.Sleep(2000);
-                    break;
+                MenuProcedures.afficherMenuInit();
+                MenuProcedures.afficherMenuPrincipale();
+                Console.Write("X-----> ");
+                saisie = Console.ReadLine() ?? "";
+                switch (saisie)
+                {
+                    case "1":
+                        MenuProcedures.afficherMenuInit();
+                        MenuProcedures.afficherMenuLesDist();
+                        MenuProcedures.afficherLesDists(lesDist);
+                        Console.Write("X-----> ");
+                        saisie = Console.ReadLine() ?? "";
+                        switch (saisie)
+                        {
+                            case "1":
+                                while (!exit)
+                                {
+                                    exit = MenuFunctions.creationDist(lesDist, options);
+                                }
+                                break;
+                            case "2":
+                                while (!exit)
+                                {
+                                    MenuProcedures.afficherMenuInit();
+                                    MenuProcedures.afficherMenuModif();
+                                    MenuProcedures.afficherLesDists(lesDist);
+                                    Console.Write("X-----> ");
+                                    if (int.TryParse(Console.ReadLine(), out saisieNum) && saisieNum > 0 && saisieNum <= lesDist.Count)
+                                    {
+                                        while (!exit)
+                                        {
+                                            exit = MenuFunctions.modifDist(saisieNum);
+                                        }
+                                    }
+                                    else
+                                    {
+                                        Console.WriteLine("X\tLe saisie n'est pas correct...");
+                                        Thread.Sleep(2000);
+                                        exit = true;
+                                    }
+                                }
+                                break;
+                            case "x":
+                                Console.WriteLine("X\tSortie...");
+                                Thread.Sleep(200);
+                                Console.Clear();
+                                break;   
+                            default:
+                                Console.WriteLine("X\tLe saisie n'est pas correct...");
+                                Thread.Sleep(2000);
+                            break;
+                        }
+                        break;
+                    case "2":
+                        Console.WriteLine("X\tSuppresion...");
+                        Thread.Sleep(1000);
+                        File.Delete("config.json");
+                        return false;
+                    case "x":
+                        Console.WriteLine("X\tSortie...");
+                        Thread.Sleep(1000);
+                        Console.Clear();
+                        Console.ResetColor();
+                        return true;
+                    default:
+                            Console.WriteLine("X\tLe saisie n'est pas correct...");
+                            Thread.Sleep(2000);
+                        break;
+                }
             }
         }
         return false;
     }
+    public static bool modifDist(int choix)
+    {
+        bool confirmer = false;
+        while (!confirmer)
+        {
+            MenuProcedures.afficherMenuInit();
+            Console.WriteLine(choix);
+            Thread.Sleep(5000);
+        }
+        return true;
+    }
 
-    public static bool creationDist(ref List<Dist> lst, JsonSerializerOptions opt)
+    public static bool creationDist(List<Dist> lst, JsonSerializerOptions opt)
     {
         Dist dist;
         dist = new Dist();
@@ -116,15 +185,15 @@ public class MenuFunctions
             Console.WriteLine("X\tEntrer id de votre distributeur.\nX");
             Console.Write("X-----> ");
             id_dist = Console.ReadLine();
-            if (id_dist != null)
-            {
-                DistriConf.modifDistributeur(ref dist,id_dist,nomOrgan,loc,act,md);
-            }
-            else
+            if (id_dist == null || id_dist == "")
             {
                 Console.WriteLine("X\tLa valeur ne peut pas étre null");
                 Thread.Sleep(2000);
                 return false;
+            }
+            else
+            {
+                DistriConf.modifDistributeur(ref dist,id_dist,nomOrgan,loc,act,md);
             }
 
             /*Entrer l'organisation*/
@@ -230,12 +299,12 @@ public class MenuFunctions
                     case "Y":
                         Console.WriteLine("X\tEcriture information dans fichier...");
                         // Ajout de distributeur dans la liste
-                        DistriConf.ajouterDistributeur(lst, dist);
+                        lst.Add(dist);
                         // Serialisation dans le Objet Json les Structures
                         objectsDistributeurs = JsonSerializer.Serialize(lst, opt);
                         // Ecrire Objet choisi dans le Fichier Json
                         File.WriteAllText("config.json", objectsDistributeurs);
-                        Thread.Sleep(3000);
+                        Thread.Sleep(1000);
                         return true;
                     case "X":
                         return false;
@@ -262,8 +331,7 @@ public class MenuProcedures
     public static void afficherMenuPrincipale()
     {
         Console.WriteLine("X\t[1] - Voir les distributeurs.");
-        Console.WriteLine("X\t[2] - Modifier la configuration de distributeur.");
-        Console.WriteLine("X\t[3] - Supprimer la configuration.");
+        Console.WriteLine("X\t[2] - Supprimer la configuration.");
         Console.WriteLine("X\t[x] - Sortir de Application.\nX");
     }
     public static void afficherMenuDistGeneral(Dist distributeur)
@@ -283,5 +351,38 @@ public class MenuProcedures
         Console.WriteLine("X\t[5] - En liquide + sans contact.");
         Console.WriteLine("X\t[6] - Par CB + sans contact.");
         Console.WriteLine("X\t[7] - Tout les modes de paiment.\nX");
+    }
+    public static void afficherMenuLesDist()
+    {
+        Console.WriteLine("X\t[1] - Creé un nouveau distributeur.");
+        Console.WriteLine("X\t[2] - Configurer Distributeur.");
+        Console.WriteLine("X\t[3] - Supprimer Distributeur.");
+        Console.WriteLine("X\t[x] - Revenir.\nX");
+    }
+    public static void afficherLesDists(List<Dist> lesDists)
+    {
+        Console.WriteLine($"X\tTotale des distributeurs : {lesDists.Count}\nX");
+        foreach (Dist dist in lesDists)
+        {
+            Console.WriteLine("X\t" + (lesDists.IndexOf(dist) + 1) + ")Distributeur :" + dist.id);
+            Console.WriteLine("X\t  Organisation :" + dist.nomOrganisation);
+            Console.WriteLine("X\t  Localisation :" + dist.localisation);
+            Console.WriteLine("X\t  Status :" + dist.actif);
+            if (dist.configuration == null)
+            {
+                Console.ForegroundColor = ConsoleColor.Yellow;
+                Console.WriteLine("X\t [WARNING]\nX\t  Manque de Configuration.");
+                Console.ForegroundColor = ConsoleColor.Cyan;
+                Console.WriteLine("X");
+            }
+            else
+            {
+                Console.WriteLine("X");
+            }
+        }
+    }
+    public static void afficherMenuModif()
+    {
+        Console.WriteLine("X\tChoisisez le distributeur :\nX");
     }
 }

@@ -1,10 +1,43 @@
 [
   {
-    "id": "",
-    "nomOrganisation": "",
-    "localisation": "",
+    "id": "kdsjfk",
+    "nomOrganisation": "kldsfjlk",
+    "localisation": "kdsjfllds",
+    "actif": false,
+    "modePaiment": 7,
+    "configuration": null,
+    "produits": null,
+    "emplacements": null,
+    "stockPieces": null
+  },
+  {
+    "id": "GUGUGAGA",
+    "nomOrganisation": "dlsfklsdk",
+    "localisation": "lsdkfmsdk",
     "actif": true,
-    "modePaiment": 4,
+    "modePaiment": 7,
+    "configuration": null,
+    "produits": null,
+    "emplacements": null,
+    "stockPieces": null
+  },
+  {
+    "id": "fmdjmdfskjm",
+    "nomOrganisation": "msdfkmsdkmldsk",
+    "localisation": "klsdmfkmlsdkml",
+    "actif": true,
+    "modePaiment": 7,
+    "configuration": null,
+    "produits": null,
+    "emplacements": null,
+    "stockPieces": null
+  },
+  {
+    "id": "ksdfkdfs",
+    "nomOrganisation": "kldsfmkd",
+    "localisation": "lmksdfmksd",
+    "actif": true,
+    "modePaiment": 7,
     "configuration": null,
     "produits": null,
     "emplacements": null,

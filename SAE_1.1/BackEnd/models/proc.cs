@@ -13,10 +13,6 @@ Fichier dedier que a des procedures
 
 public class DistriConf
 {
-    public static void ajouterDistributeur(List<Dist> list, Dist dist)
-    {
-        list.Add(dist);
-    }
     public static void ajouterConfig(ref Dist distributeur)
     {
         distributeur.configuration.Add("nombreLignes" , 4);
