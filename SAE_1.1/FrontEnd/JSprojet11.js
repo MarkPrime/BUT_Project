@@ -20,3 +20,24 @@ async function chargerDistributeur() {
         alert("Imposible de charger le distrubuteur. Verifiez que le seurveur est lance.");
     }
 }
+// Initialiser les stockes dans localStorage
+function initialiserStocks() {
+    const stocksExistants = localStorage.getItem(CLE_STOCKS);
+
+    if (stocksExistants == null) {
+        const stocks = distributeur.emplacements.map(emplacements => ({
+            emplacements: emplacements.code,
+            quantite: emplacements.stock
+        }));
+
+        localStorage.setItem(CLE_STOCKS, JSON.stringify({
+            stocksProduits: stocks,
+            stockPieces: distributeur.stockPieces
+        }));
+    }
+}
+
+// Récupérer les stocks locaux
+function recupererStocks() {
+    return JSON.parse(localStorage.getItem(CLE_STOCKS));
+}

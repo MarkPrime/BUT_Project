@@ -1,4 +1,8 @@
-/* style general */
+
+/* =================================
+   1. STYLE GENERAL
+================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -7,40 +11,279 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f2f4f7;
-    color : #333;
+    background-color: #f3f5f1;
+    color: #333;
+    line-height: 1.5;
 }
 
-/* en-tete */
+/* =================================
+   2. EN-TETE
+================================= */
 
 header {
-    background-color: #263b52;
+    background-color: #173d32;
     color: white;
-    padding: 25px 40 px;
+    padding: 25px 40px;
+
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
-header h1{
-    font-size: 26px;
-}
-nav{
-    display: flex;
-    gap: 20px;
+
+header h1 {
+    font-size: 27px;
+    letter-spacing: 1px;
 }
 
-nav a{
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
     color: white;
     text-decoration: none;
     font-weight: bold;
+    transition: color 0.3s;
 }
+
 nav a:hover {
-    color: #f4c542;
+    color: #e7a83e;
 }
-/* organisation principale */
-main {
+
+/* =================================
+   3. PRESENTATION
+================================= */
+
+.presentation {
+    background-color: #e3ebe3;
+    padding: 50px 20px;
+    text-align: center;
+
     display: flex;
-    gap: 25px;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+}
+
+.presentation h2 {
+    color: #173d32;
+    font-size: 30px;
+}
+
+.presentation p {
+    color: #66746a;
+}
+
+/* =================================
+   4. CATEGORIES
+================================= */
+
+.categories {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
     padding: 25px;
+}
+
+.categories button {
+    background-color: #173d32;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 25px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.categories button:hover {
+    background-color: #32835f;
+    transform: translateY(-2px);
+}
+
+/* =================================
+   5. CONTENU PRINCIPAL
+================================= */
+
+.contenu {
+    display: flex;
     align-items: flex-start;
+    justify-content: space-between;
+    gap: 30px;
+
+    max-width: 1250px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* =================================
+   6. CARTES DES PRODUITS
+================================= */
+
+#produits {
+    flex: 3;
+
+    display: flex;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.produit {
+    background-color: white;
+    width: 220px;
+    padding: 20px;
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+/* Petit effet au passage de la souris */
+
+.produit:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+}
+
+.produit h3 {
+    color: #173d32;
+    font-size: 19px;
+}
+
+.produit p {
+    font-size: 14px;
+    color: #68766d;
+}
+
+/* Bouton ajouter au panier */
+
+.produit button {
+    background-color: #32835f;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: auto;
+    transition: 0.3s;
+}
+
+.produit button:hover {
+    background-color: #173d32;
+}
+
+.produit button:disabled {
+    background-color: #aaa;
+    cursor: not-allowed;
+}
+
+/* =================================
+   7. PANIER
+================================= */
+
+#panier {
+    flex: 1;
+    min-width: 250px;
+
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+
+    box-shadow: 0 4px 12px rgba(0,0,0,0.07);
+}
+
+#panier h2 {
+    color: #173d32;
+    border-bottom: 2px solid #e7a83e;
+    padding-bottom: 12px;
+}
+
+#panier p {
+    color: #68766d;
+    font-size: 14px;
+}
+
+/* Bouton payer */
+
+#panier button {
+    background-color: #e7a83e;
+    color: #173d32;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#panier button:hover {
+    background-color: #d59627;
+}
+
+/* =================================
+   8. PIED DE PAGE
+================================= */
+
+footer {
+    background-color: #173d32;
+    color: white;
+    text-align: center;
+    padding: 22px;
+    margin-top: 40px;
+}
+
+/* =================================
+   9. RESPONSIVE
+================================= */
+
+@media screen and (max-width: 850px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .contenu {
+        flex-direction: column;
+    }
+
+    #produits {
+        justify-content: center;
+        width: 100%;
+    }
+
+    #panier {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 500px) {
+
+    nav {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .presentation h2 {
+        font-size: 23px;
+    }
+
+    .produit {
+        width: 100%;
+    }
 }
